@@ -86,7 +86,7 @@ public class Gui extends Application {
         return text;
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         useNativeMediaPlatformOnMacOs();
         launch(args);
     }

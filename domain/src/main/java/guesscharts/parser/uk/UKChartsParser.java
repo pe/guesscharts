@@ -26,18 +26,18 @@ public class UKChartsParser implements ChartsParser {
         Element elementAtPosition;
         try {
             elementAtPosition = positions.get(position - 1);
-        } catch (IndexOutOfBoundsException e) {
+        } catch (IndexOutOfBoundsException _) {
             throw new ParsingError(String.format("Position %02d not available at %s", position, url));
         }
 
         String artist = elementAtPosition.selectFirst("a.chart-artist").text();
-        String title = elementAtPosition.selectFirst("a.chart-name").ownText();
+        String title = elementAtPosition.selectFirst("a.chart-name").text();
         String moreDetails = CHARTS + elementAtPosition.selectFirst("a.chart-name").attr("href");
         String cover = elementAtPosition.selectFirst("div.chart-image img").attr("src").replaceFirst("small", "large");
         String audio;
         try {
             audio = elementAtPosition.selectFirst("audio").attr("src");
-        } catch (Exception e) {
+        } catch (Exception _) {
             throw new ParsingError(String.format("%s has no preview link", elementAtPosition.text()));
         }
 

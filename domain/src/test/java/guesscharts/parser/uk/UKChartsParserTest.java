@@ -7,12 +7,10 @@ import guesscharts.parser.ChartsParser;
 import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.condition.EnabledIf;
 
 import java.io.IOException;
 
 @Tag("integration")
-@EnabledIf("guesscharts.spotify.Spotify#isConfigured")
 class UKChartsParserTest {
     private final ChartsParser parser = new UKChartsParser();
 
@@ -48,7 +46,7 @@ class UKChartsParserTest {
     void throwsExceptionBecausePreviewIsNotAvailable() {
         assertThatExceptionOfType(ParsingError.class).isThrownBy(() -> {
             int year = 2005;
-            int positionWithoutPreview = 1;
+            int positionWithoutPreview = 5;
 
             parser.entryOf(year, positionWithoutPreview);
         });
