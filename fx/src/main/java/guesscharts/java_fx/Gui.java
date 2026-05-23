@@ -191,7 +191,7 @@ public class Gui extends Application {
     private Button createShowSolutionButton() {
         Button showSolutionButton = new Button();
         showSolutionButton.setOnAction(_ -> showSolution.set(!showSolution.get()));
-        showSolution.addListener((_, _, newState) -> showSolutionButton.setText(newState ? "Hide Solution" : "Show Solution"));
+        showSolution.addListener((_, _, newState) -> showSolutionButton.setText(Boolean.TRUE.equals(newState) ? "Hide Solution" : "Show Solution"));
         return showSolutionButton;
     }
 
