@@ -26,9 +26,9 @@ class SwissChartsParserTest {
         softly.assertThat(entry.position()).isEqualTo(position);
         softly.assertThat(entry.artist()).isEqualToIgnoringCase("ROLAND W.");
         softly.assertThat(entry.title()).isEqualToIgnoringCase("MONJA");
-        softly.assertThat(entry.cover()).isEqualToIgnoringCase("http://media.hitparade.ch/cover/big/roland_w-monja_s.jpg");
-        softly.assertThat(entry.moreDetails()).isEqualToIgnoringCase("http://hitparade.ch/song/Roland-W./Monja-1");
-        softly.assertThat(entry.audio()).isEqualToIgnoringCase("http://streamd.hitparade.ch/audio/0000000/0000001.mp3");
+        softly.assertThat(entry.cover()).isEqualToIgnoringCase("https://media.hitparade.ch/cover/big/roland_w-monja_s.jpg");
+        softly.assertThat(entry.moreDetails()).isEqualToIgnoringCase("https://hitparade.ch/song/Roland-W./Monja-1");
+        softly.assertThat(entry.audio()).isEqualToIgnoringCase("https://media.hitparade.ch/audio/0000000/0000001.mp3");
         softly.assertAll();
     }
 

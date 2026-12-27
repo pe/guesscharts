@@ -10,17 +10,18 @@ import org.jsoup.nodes.Element;
 import org.jsoup.select.Elements;
 
 import java.io.IOException;
+import java.net.URI;
 import java.util.regex.Pattern;
 
 /**
  * Parses https://www.hitparade.ch.
  */
 public class SwissChartsParser implements ChartsParser {
-    private static final String HITPARADE = "http://hitparade.ch";
+    private static final String HITPARADE = "https://hitparade.ch";
     private static final String JAHRES_HITPARADE = HITPARADE + "/charts/jahreshitparade/";
 
     private static final Pattern SONG_ID = Pattern.compile("-(\\d+)$");
-    private static final String HITPARADE_AUDIO = "http://streamd.hitparade.ch/audio/";
+    private static final String HITPARADE_AUDIO = "https://media.hitparade.ch/audio/";
 
     private static final Pattern COVER_URL = Pattern.compile("background:url\\('(\\S+)'\\)");
 
@@ -69,7 +70,8 @@ public class SwissChartsParser implements ChartsParser {
     }
 
     private String cover(Element position) {
-        final String coverUrl = Matcher.firstMatch(position.attr("style"), COVER_URL);
-        return coverUrl.replace("https://", "http://").replace("cover/200/", "cover/big/");
+        // Songs without artwork have a relative placeholder path, e.g. /images/cover_neutral.png
+        String coverUrl = URI.create(HITPARADE).resolve(Matcher.firstMatch(position.attr("style"), COVER_URL)).toString();
+        return coverUrl.replace("cover/200/", "cover/big/");
     }
 }
