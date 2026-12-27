@@ -4,7 +4,6 @@ import guesscharts.java_fx.util.ImageViewPane;
 import guesscharts.parser.Charts;
 import guesscharts.parser.ChartsEntry;
 import guesscharts.parser.RetryingRandomChartsParser;
-import guesscharts.parser.german.GermanCharts;
 import guesscharts.parser.swiss.SwissCharts;
 import guesscharts.parser.uk.UKCharts;
 import javafx.application.Application;
@@ -41,7 +40,7 @@ import java.util.stream.IntStream;
 
 public class Gui extends Application {
     private static final BoxBlur BLUR = new BoxBlur(200, 200, 5);
-    private static final List<Charts> CHARTS = List.of(new SwissCharts(), new GermanCharts(), new UKCharts());
+    private static final List<Charts> CHARTS = List.of(new SwissCharts(), new UKCharts());
     private static final List<Number> YEARS = IntStream.rangeClosed(1900, Year.now().getValue())
             .boxed().collect(Collectors.toList());
     private static final List<Number> POSITIONS = List.of(1, 2, 3, 4, 5, 10, 20, 30, 40, 50, 100, 200, 300, 400, 500,
@@ -93,7 +92,7 @@ public class Gui extends Application {
 
     private static void useNativeMediaPlatformOnMacOs() {
         if (System.getProperty("os.name").contains("Mac OS X")) {
-            // There is a bug in the GST-Platform with German/UK-Charts. Songs are not
+            // There is a bug in the GST-Platform with UK-Charts. Songs are not
             // played on the first run.
             System.setProperty("jfxmedia.platforms", "OSXPlatform");
         }
