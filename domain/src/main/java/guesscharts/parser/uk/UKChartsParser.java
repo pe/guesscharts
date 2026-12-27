@@ -9,6 +9,7 @@ import org.jsoup.nodes.Element;
 import org.jsoup.select.Elements;
 
 import java.io.IOException;
+import java.net.URI;
 
 /**
  * Parses http://www.officialcharts.com.
@@ -33,7 +34,7 @@ public class UKChartsParser implements ChartsParser {
         String artist = elementAtPosition.selectFirst("a.chart-artist").text();
         String title = elementAtPosition.selectFirst("a.chart-name > span:not(.movement-icon)").text();
         String moreDetails = CHARTS + elementAtPosition.selectFirst("a.chart-name").attr("href");
-        String cover = elementAtPosition.selectFirst("div.chart-image img").attr("src").replaceFirst("small", "large");
+        String cover = cover(elementAtPosition.selectFirst("div.chart-image img").attr("src"));
         String audio;
         try {
             audio = elementAtPosition.selectFirst("audio").attr("src");
@@ -42,5 +43,11 @@ public class UKChartsParser implements ChartsParser {
         }
 
         return new ChartsEntry(year, position, artist, title, moreDetails, audio, cover);
+    }
+
+    private String cover(String src) {
+        return URI.create(CHARTS).resolve(src).toString()
+                .replaceFirst("^http://", "https://")
+                .replaceFirst("/\\d+x\\d+bb\\.", "/500x500bb.");
     }
 }
