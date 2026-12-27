@@ -31,7 +31,7 @@ public class UKChartsParser implements ChartsParser {
         }
 
         String artist = elementAtPosition.selectFirst("a.chart-artist").text();
-        String title = elementAtPosition.selectFirst("a.chart-name").text();
+        String title = elementAtPosition.selectFirst("a.chart-name > span:not(.movement-icon)").text();
         String moreDetails = CHARTS + elementAtPosition.selectFirst("a.chart-name").attr("href");
         String cover = elementAtPosition.selectFirst("div.chart-image img").attr("src").replaceFirst("small", "large");
         String audio;
