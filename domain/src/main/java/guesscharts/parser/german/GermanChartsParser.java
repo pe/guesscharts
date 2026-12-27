@@ -35,7 +35,7 @@ public class GermanChartsParser implements ChartsParser {
         Element elementAtPosition;
         try {
             elementAtPosition = positions.get(position - 1);
-        } catch (IndexOutOfBoundsException e) {
+        } catch (IndexOutOfBoundsException _) {
             throw new ParsingError(String.format("Position %s not available at %s", position, url));
         }
 
@@ -51,7 +51,7 @@ public class GermanChartsParser implements ChartsParser {
         String dataTarget;
         try {
             dataTarget = elementAtPosition.selectFirst("td.ch-info .wrap .play-media .play-audio").attr("data-target");
-        } catch (NullPointerException e) {
+        } catch (NullPointerException _) {
             throw new ParsingError(String.format("%s has no preview link", elementAtPosition.text()));
         }
         String trackId = getTrackId(dataTarget);

@@ -37,7 +37,7 @@ public class SwissChartsParser implements ChartsParser {
         Element elementAtPosition;
         try {
             elementAtPosition = positions.get(position - 1);
-        } catch (IndexOutOfBoundsException e) {
+        } catch (IndexOutOfBoundsException _) {
             throw new ParsingError(String.format("Position %s not available at %s", position, url));
         }
 
